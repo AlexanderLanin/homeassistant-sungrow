@@ -4,6 +4,7 @@ and the code to decode them.
 It does NOT know about modbus (except for "RegisterType").
 """
 
+import asyncio
 import logging
 from dataclasses import dataclass
 from pathlib import Path
@@ -270,3 +271,8 @@ def load_yaml() -> SignalDefinitions:
             all_signals[signal.name] = signal
 
     return SignalDefinitions(all_signals)
+
+
+async def async_load_yaml() -> SignalDefinitions:
+    """Async wrapper around load_yaml() to avoid blocking the event loop."""
+    return await asyncio.to_thread(load_yaml)
