@@ -176,7 +176,7 @@ async def async_setup_entry(
             manufacturer="Sungrow",
             # Note: name can be changed in the UI!
             name=f"Sungrow {inverter.slave_master_standalone}",
-            model=inverter.model,
+            model=str(inverter.model),
             serial_number=inverter.serial_number,
         )
 

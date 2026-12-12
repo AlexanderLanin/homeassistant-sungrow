@@ -96,12 +96,13 @@ class Connection:
             return await self._client.connect()
 
     async def disconnect(self):
-        # The _client has a 'reconnect_task' which it will cancel and delete on close().
+        # The _client may have a 'reconnect_task' which it will cancel and delete on close().
         # But we want to wait for it to actually finish before returning,
         # so we are cleaning up properly.
         # Specifically, pytest will complain about lingering tasks if we don't wait for
         # this task to finish.
-        reconnect_task = self._client.reconnect_task
+        # Note: reconnect_task was removed in newer pymodbus versions, so use getattr.
+        reconnect_task = getattr(self._client, 'reconnect_task', None)
         self._client.close()
         if reconnect_task:
             # Catch CancelledError, as this is expected.
