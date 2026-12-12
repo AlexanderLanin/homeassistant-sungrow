@@ -14,11 +14,21 @@
                     "host": "Hostname or IP address of inverter",
                     "port": "Port of inverter connection",
                     "slave": "MODBUS slave number",
-                    "use_local_time": "Use local time?"
+                    "scan_interval": "Scan interval (in seconds)"
                 },
                 "data_description": {
                     "host": "Note: In case of IP make sure it's static\n",
                     "slave": "Note: MODBUS slave number is usually 1 for standalone/master inverters and 2 for slave inverters\n"
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Sungrow Inverter Options",
+                "data": {
+                    "scan_interval": "Scan interval (in seconds)"
                 }
             }
         }

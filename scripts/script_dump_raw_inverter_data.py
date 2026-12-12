@@ -16,7 +16,7 @@ async def main():
 
 
 async def dump(connection: modbus.Connection, filename: str) -> None:
-    signal_definitions = signals.load_yaml()
+    signal_definitions = await signals.async_load_yaml()
 
     await connection.connect()
     raw_data = await connection.read_raw(signal_definitions.modbus_signal_list)

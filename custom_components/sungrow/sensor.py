@@ -148,6 +148,7 @@ async def async_setup_entry(
     Called upon config_flow completion and on start of Home Assistant.
     """
 
+    logger.debug('config_entry=' + str(config_entry.data))
     inverter = await SungrowInverter.create(config_entry.data)
     if not inverter:
         raise ConfigEntryNotReady("Failed to connect to inverter")
@@ -175,7 +176,7 @@ async def async_setup_entry(
             manufacturer="Sungrow",
             # Note: name can be changed in the UI!
             name=f"Sungrow {inverter.slave_master_standalone}",
-            model=inverter.model,
+            model=str(inverter.model),
             serial_number=inverter.serial_number,
         )
 
