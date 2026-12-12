@@ -108,7 +108,7 @@ class SungrowInverter:
             port=config["port"],
             slave=config["slave"],
         ) as connection:
-            signal_definitions = signals.load_yaml()
+            signal_definitions = await signals.async_load_yaml()
 
             data = await pull_raw_signals(connection, signal_definitions)
             if not data:
